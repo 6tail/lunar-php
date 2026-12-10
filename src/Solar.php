@@ -77,11 +77,6 @@ class Solar
       if ($day > 4 && $day < 15) {
         throw new RuntimeException(sprintf('wrong solar year %d month %d day %d', $year, $month, $day));
       }
-    } else {
-      $days = SolarUtil::getDaysOfMonth($year, $month);
-      if ($day > $days) {
-        throw new RuntimeException(sprintf('only %d days in solar year %d month %d', $days, $year, $month));
-      }
     }
     if ($hour < 0 || $hour > 23) {
       throw new RuntimeException(sprintf('wrong hour %d', $hour));
@@ -91,6 +86,12 @@ class Solar
     }
     if ($second < 0 || $second > 59) {
       throw new RuntimeException(sprintf('wrong second %d', $second));
+    }
+    if (1582 !== $year || 10 !== $month) {
+      $days = SolarUtil::getDaysOfMonth($year, $month);
+      if ($day > $days) {
+        throw new RuntimeException(sprintf('only %d days in solar year %d month %d', $days, $year, $month));
+      }
     }
     $this->year = $year;
     $this->month = $month;

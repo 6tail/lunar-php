@@ -287,7 +287,11 @@ class SolarUtil
    */
   public static function getWeeksOfMonth($year, $month, $start)
   {
-    return (int)ceil((self::getDaysOfMonth($year, $month) + Solar::fromYmd($year, $month, 1)->getWeek() - $start) / count(self::$WEEK));
+    $offset = Solar::fromYmd($year, $month, 1)->getWeek() - $start;
+    if ($offset < 0) {
+      $offset += 7;
+    }
+    return (int)ceil((self::getDaysOfMonth($year, $month) + $offset) / count(self::$WEEK));
   }
 
   /**

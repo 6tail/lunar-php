@@ -10,7 +10,7 @@ class TaoTest extends TestCase
   {
     $tao = Tao::fromLunar(Lunar::fromYmdHms(2021, 10, 17, 18, 0, 0));
     $this->assertEquals('四七一八年十月十七', $tao->toString());
-    $this->assertEquals('道歷四七一八年，天運辛丑年，己亥月，癸酉日。十月十七日，酉時。', $tao->toFullString());
+    $this->assertEquals('道曆四七一八年，天運辛丑年，己亥月，癸酉日。十月十七日，酉時。', $tao->toFullString());
   }
 
   public function test1()
