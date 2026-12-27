@@ -23,4 +23,11 @@ class JulianDayTest extends TestCase
     $this->assertEquals('2020-07-15 00:00:00', $solar->toYmdHms());
   }
 
+  public function test3()
+  {
+    $this->assertEquals('1582-10-15 00:00:00', Solar::fromJulianDay(2299160.499999)->toYmdHms());
+    $this->assertEquals('2027-03-01 00:00:00', Solar::fromJulianDay(2461465.499999)->toYmdHms());
+    $this->assertEquals('2028-03-01 00:00:00', Solar::fromJulianDay(2461831.499999)->toYmdHms());
+  }
+
 }

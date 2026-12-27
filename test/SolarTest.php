@@ -157,5 +157,18 @@ class SolarTest extends TestCase
     $solar = Solar::fromYmd(2023, 8, 31);
     $this->assertEquals('2025-08-31', $solar->nextYear(2)->toYmd());
   }
-  
+
+  public function test29()
+  {
+    $this->assertEquals(3, Solar::fromYmd(2025, 1, 28)->getSalaryRate());
+    $this->assertEquals(3, Solar::fromYmd(2026, 2, 16)->getSalaryRate());
+    $this->assertEquals(3, Solar::fromYmd(2025, 5, 2)->getSalaryRate());
+    $this->assertEquals(3, Solar::fromYmd(2026, 5, 2)->getSalaryRate());
+    $this->assertEquals(2, Solar::fromYmd(2026, 2, 15)->getSalaryRate());
+    $this->assertEquals(2, Solar::fromYmd(2026, 2, 20)->getSalaryRate());
+    $this->assertEquals(2, Solar::fromYmd(2026, 5, 3)->getSalaryRate());
+    $this->assertEquals(1, Solar::fromYmd(2024, 2, 9)->getSalaryRate());
+    $this->assertEquals(2, Solar::fromYmd(2024, 5, 2)->getSalaryRate());
+  }
+
 }

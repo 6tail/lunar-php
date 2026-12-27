@@ -329,6 +329,8 @@ class LunarTime
     $asc = false;
     if (strcmp($solarYmd, $jieQi['冬至']->toYmd()) >= 0 && strcmp($solarYmd, $jieQi['夏至']->toYmd()) < 0) {
       $asc = true;
+    } else if (strcmp($solarYmd, $jieQi['DONG_ZHI']->toYmd()) >= 0) {
+      $asc = true;
     }
     $start = $asc ? 7 : 3;
     $dayZhi = $this->lunar->getDayZhi();

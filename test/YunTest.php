@@ -85,4 +85,16 @@ class YunTest extends TestCase
     $this->assertEquals('1991-03-07', $yun->getStartSolar()->toYmd());
   }
 
+  public function test8()
+  {
+    $solar = Solar::fromYmdHms(2018, 6, 11, 9, 30, 0);
+    $daYun = $solar->getLunar()->getEightChar()->getYun(0, 2)->getDaYun();
+    $this->assertEquals('', $daYun[0]->getGanZhi());
+    $this->assertEquals('', $daYun[0]->getXun());
+    $this->assertEquals('', $daYun[0]->getXunKong());
+    $this->assertEquals('丁巳', $daYun[1]->getGanZhi());
+    $this->assertEquals('甲寅', $daYun[1]->getXun());
+    $this->assertEquals('子丑', $daYun[1]->getXunKong());
+  }
+
 }

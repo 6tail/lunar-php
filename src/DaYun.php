@@ -168,7 +168,7 @@ class DaYun
    */
   public function getXun()
   {
-    return LunarUtil::getXun($this->getGanZhi());
+    return $this->index < 1 ? '' : LunarUtil::getXun($this->getGanZhi());
   }
 
   /**
@@ -177,7 +177,7 @@ class DaYun
    */
   public function getXunKong()
   {
-    return LunarUtil::getXunKong($this->getGanZhi());
+    return $this->index < 1 ? '' : LunarUtil::getXunKong($this->getGanZhi());
   }
 
   /**
