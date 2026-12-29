@@ -439,7 +439,7 @@ class EightCharTest extends TestCase
 
   public function test25()
   {
-    $solarList = Solar::fromBaZiBySectAndBaseYear('丁卯','丁未','甲申','乙丑', 1, 1900);
+    $solarList = Solar::fromBaZi('丁卯','丁未','甲申','乙丑', 1);
     $actual = array();
     foreach ($solarList as $solar) {
       $actual[] = $solar->toYmdHms();
@@ -458,6 +458,22 @@ class EightCharTest extends TestCase
     $this->assertEquals('丁丑', $eightChar->getMonth());
     $this->assertEquals('庚辰', $eightChar->getDay());
     $this->assertEquals('丁亥', $eightChar->getTime());
+  }
+
+  public function test27()
+  {
+    $convert = function ($ganZhi, $sect) {
+      $parts = explode(' ', $ganZhi);
+      $actual = array();
+      foreach (Solar::fromBaZi($parts[0], $parts[1], $parts[2], $parts[3], $sect, 2000) as $solar) {
+        $actual[] = $solar->toYmdHms();
+      }
+      return $actual;
+    };
+    $this->assertEquals(array('2015-03-06 00:00:00'), $convert('乙未 戊寅 辛巳 戊子', 2));
+    $this->assertEquals(array('2015-05-06 03:00:00'), $convert('乙未 庚辰 壬午 壬寅', 1));
+    $this->assertEquals(array('2015-05-06 03:00:00'), $convert('乙未 庚辰 壬午 壬寅', 2));
+    $this->assertEquals(array('2015-05-06 04:00:00'), $convert('乙未 辛巳 壬午 壬寅', 2));
   }
 
 }

@@ -106,13 +106,9 @@ class SolarMonth
   {
     $l = array();
     $week = SolarWeek::fromYmd($this->year, $this->month, 1, $start);
-    while (true) {
+    while ($week->getYear() == $this->year && $week->getMonth() == $this->month) {
       $l[] = $week;
-      $week = $week->next(1, false);
-      $firstDay = $week->getFirstDay();
-      if ($firstDay->getYear() > $this->year || $firstDay->getMonth() > $this->month) {
-        break;
-      }
+      $week = $week->next(1, true);
     }
     return $l;
   }

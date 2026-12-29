@@ -114,7 +114,11 @@ class SolarWeek
     if ($offset < 0) {
       $offset += 7;
     }
-    return (int)ceil(($this->day + $offset) / 7);
+    $day = $this->day;
+    if (1582 == $this->year && 10 == $this->month && $day >= 15) {
+      $day -= 10;
+    }
+    return (int)ceil(($day + $offset) / 7);
   }
 
   /**
@@ -168,7 +172,8 @@ class SolarWeek
               $week = SolarWeek::fromYmd($lastDay->getYear(), $lastDay->getMonth(), $lastDay->getDay(), $this->start);
               $weekMonth = $week->getMonth();
             } else {
-              $solar = Solar::fromYmd($week->year, $week->month, SolarUtil::getDaysOfMonth($week->getYear(), $week->getMonth()));
+              $days = SolarUtil::getDaysOfMonth($week->getYear(), $week->getMonth());
+              $solar = Solar::fromYmd($week->getYear(), $week->getMonth(), 1)->next($days - 1);
               $week = SolarWeek::fromYmd($solar->getYear(), $solar->getMonth(), $solar->getDay(), $this->start);
             }
           }

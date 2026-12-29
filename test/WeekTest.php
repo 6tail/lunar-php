@@ -1,6 +1,7 @@
 <?php
 
 use com\nlf\calendar\Solar;
+use com\nlf\calendar\SolarMonth;
 use com\nlf\calendar\SolarWeek;
 use com\nlf\calendar\util\SolarUtil;
 use PHPUnit\Framework\TestCase;
@@ -129,6 +130,23 @@ class WeekTest extends TestCase
   {
     $this->assertEquals(3, Solar::fromYmdHms(2021, 9, 15, 20, 0, 0)->getWeek());
     $this->assertEquals(3, Solar::fromYmdHms(2021, 9, 15, 23, 59, 59)->getWeek());
+  }
+
+  public function test18()
+  {
+    $weeks = SolarMonth::fromYm(2022, 7)->getWeeks(0);
+    $last = $weeks[count($weeks) - 1];
+    $this->assertEquals('2022.7.6', $last->toString());
+    $this->assertEquals(array('2022-07-31'), array_map(function ($day) {
+      return $day->toYmd();
+    }, $last->getDaysInMonth()));
+    $days = $last->getDays();
+    $this->assertEquals('2022-08-06', $days[6]->toYmd());
+    for ($start = 0; $start < 7; $start++) {
+      $last = SolarWeek::fromYmd(1582, 10, 31, $start);
+      $this->assertEquals(SolarUtil::getWeeksOfMonth(1582, 10, $start), $last->getIndex());
+      $this->assertEquals($last->toString(), SolarWeek::fromYmd(1582, 11, 1, $start)->next(-1, true)->toString());
+    }
   }
 
 }
